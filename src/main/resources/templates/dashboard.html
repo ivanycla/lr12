@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Панель управления</title>
+</head>
+<body>
+<h1>Фитнес-трекер</h1>
+<p>Добро пожаловать! <a th:href="@{/logout}">Выйти</a></p>
+
+<div>
+    <h2>Сегодняшние калории: <span th:text="${todayCalories}">0</span> ккал</h2>
+    <h3>Приёмы пищи</h3>
+    <table border="1">
+        <tr><th>Описание</th><th>Калории</th><th>Белки</th><th>Жиры</th><th>Углеводы</th></tr>
+        <tr th:each="meal : ${meals}">
+            <td th:text="${meal.description}"></td>
+            <td th:text="${meal.calories}"></td>
+            <td th:text="${meal.proteins}"></td>
+            <td th:text="${meal.fats}"></td>
+            <td th:text="${meal.carbs}"></td>
+        </tr>
+    </table>
+    <a th:href="@{/meal/add}">Добавить приём пищи</a>
+</div>
+
+<div>
+    <h3>Тренировки сегодня</h3>
+    <div th:each="training : ${trainings}">
+        <p th:text="${training.description}"></p>
+        <ul>
+            <li th:each="ex : ${training.exercises}">
+                <span th:text="${ex.name}"></span> –
+                <span th:text="${ex.sets}"></span> подходов ×
+                <span th:text="${ex.reps}"></span> повторений, вес:
+                <span th:text="${ex.weight}"></span> кг
+            </li>
+        </ul>
+    </div>
+    <a th:href="@{/training/add}">Добавить тренировку</a>
+</div>
+
+<div>
+    <h3>Прогресс за неделю</h3>
+    <table border="1">
+        <tr><th>Дата</th><th>Вес, кг</th></tr>
+        <tr th:each="p : ${weeklyProgress}">
+            <td th:text="${p.date}"></td>
+            <td th:text="${p.weight}"></td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>

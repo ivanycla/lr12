@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Добавить приём пищи</title>
+</head>
+<body>
+<h2>Добавить приём пищи</h2>
+<form th:action="@{/meal/add}" th:object="${mealDto}" method="post">
+    <div>
+        <label>Описание:</label>
+        <input type="text" th:field="*{description}" required/>
+    </div>
+    <div>
+        <label>Калории:</label>
+        <input type="number" step="0.1" th:field="*{calories}" required/>
+    </div>
+    <div>
+        <label>Белки:</label>
+        <input type="number" step="0.1" th:field="*{proteins}"/>
+    </div>
+    <div>
+        <label>Жиры:</label>
+        <input type="number" step="0.1" th:field="*{fats}"/>
+    </div>
+    <div>
+        <label>Углеводы:</label>
+        <input type="number" step="0.1" th:field="*{carbs}"/>
+    </div>
+    <button type="submit">Добавить</button>
+</form>
+<a th:href="@{/dashboard}">Назад</a>
+</body>
+</html>

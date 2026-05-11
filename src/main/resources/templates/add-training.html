@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Добавить тренировку</title>
+</head>
+<body>
+<h2>Добавить тренировку</h2>
+<form th:action="@{/training/add}" th:object="${trainingDto}" method="post">
+    <div>
+        <label>Название тренировки:</label>
+        <input type="text" th:field="*{description}" required/>
+    </div>
+    <div>
+        <h3>Упражнение 1</h3>
+        <label>Название:</label>
+        <input type="text" th:field="*{exercises[0].name}" required/>
+        <label>Подходы:</label>
+        <input type="number" th:field="*{exercises[0].sets}"/>
+        <label>Повторения:</label>
+        <input type="number" th:field="*{exercises[0].reps}"/>
+        <label>Вес:</label>
+        <input type="number" step="0.5" th:field="*{exercises[0].weight}"/>
+    </div>
+    <button type="submit">Сохранить</button>
+</form>
+<a th:href="@{/dashboard}">Назад</a>
+</body>
+</html>
